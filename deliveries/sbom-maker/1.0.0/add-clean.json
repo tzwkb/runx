@@ -1,0 +1,44 @@
+{
+  "status": "success",
+  "registry": {
+    "action": "install",
+    "source": "remote",
+    "ref": "tzwkb/sbom-maker@1.0.0",
+    "install": {
+      "status": "installed",
+      "destination": "/private/tmp/sbom-maker-add.vXr9w9/skills/tzwkb/sbom-maker/1.0.0/SKILL.md",
+      "skill_name": "sbom-maker",
+      "source": "runx-registry",
+      "source_label": "runx registry",
+      "skill_id": "tzwkb/sbom-maker",
+      "version": "1.0.0",
+      "digest": "sha256:9b803f963123d5d9ebdaf7c6cfa976f8f6e6d06ca4344a60d4099b417faf49eb",
+      "profile_digest": "sha256:fa5c4ea3a0b9e9ac7d79985b57f8732e4ddfe852cd16bbb8af5f5b96ae3b0bd9",
+      "profile_state_path": "/private/tmp/sbom-maker-add.vXr9w9/skills/tzwkb/sbom-maker/1.0.0/.runx/profile.json",
+      "runner_names": [
+        "default",
+        "validate"
+      ],
+      "trust_tier": "community"
+    },
+    "receipt_metadata": {
+      "destination": "/private/tmp/sbom-maker-add.vXr9w9/skills/tzwkb/sbom-maker/1.0.0/SKILL.md",
+      "digest": "sha256:9b803f963123d5d9ebdaf7c6cfa976f8f6e6d06ca4344a60d4099b417faf49eb",
+      "install_count": 2,
+      "package_digest": "a3382b4d3fd30be06778ea42afd3f79961b26fc37f9963985c4b41cfdb8e0b38",
+      "profile_digest": "sha256:fa5c4ea3a0b9e9ac7d79985b57f8732e4ddfe852cd16bbb8af5f5b96ae3b0bd9",
+      "publisher": {
+        "display_name": "tzwkb",
+        "handle": "tzwkb",
+        "id": "user_377c06ad046747b78e8715ad",
+        "kind": "user"
+      },
+      "ref": "tzwkb/sbom-maker@1.0.0",
+      "skill_id": "tzwkb/sbom-maker",
+      "source_label": "runx registry",
+      "status": "installed",
+      "trust_tier": "community",
+      "version": "1.0.0"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schema": "runx.receipt.verifier.v1",
+  "kid": "tzwkb-sbom-maker-dogfood-v1",
+  "public_key_base64": "mtNgX6sc+quVegtfznJ7JCLI+gyp7FJacT2ZK8xQ/IQ=",
+  "public_key_sha256": "sha256:5d73466a1267ae844bd5b0cbc923d32bb6cbe031579eb19e230af22d59b9765b"
+}

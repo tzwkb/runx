@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "case_count": 2,
+  "assertion_error_count": 0,
+  "assertion_errors": [],
+  "case_names": [
+    "supported-source-stored",
+    "malformed-source-refused"
+  ],
+  "receipt_ids": [
+    "sha256:07e2d645392edb0227c6e02a95b819f7e6c6549058650bbe42fd60831521fc9e",
+    "sha256:08765c810aee4458efddd8146a651840d9c632b2fd5ad8bd2dacc0652ef58035"
+  ],
+  "graph_case_count": 1
+}

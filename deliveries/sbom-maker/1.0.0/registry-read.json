@@ -1,0 +1,51 @@
+{
+  "status": "success",
+  "registry": {
+    "action": "read",
+    "source": "remote",
+    "ref": "tzwkb/sbom-maker@1.0.0",
+    "skill": {
+      "skill_id": "tzwkb/sbom-maker",
+      "owner": "tzwkb",
+      "name": "sbom-maker",
+      "description": "Fetches a pinned npm lockfile, emits a grounded CycloneDX SBOM with license risks, and stores it as a project-version event that downstream runs can read.",
+      "category": "security",
+      "version": "1.0.0",
+      "digest": "9b803f963123d5d9ebdaf7c6cfa976f8f6e6d06ca4344a60d4099b417faf49eb",
+      "markdown": "---\nname: sbom-maker\ndescription: Fetches a pinned npm lockfile, emits a grounded CycloneDX SBOM with license risks, and stores it as a project-version event that downstream runs can read.\n---\n\n# SBOM Maker\n\nUse this skill when security review needs a reproducible bill of materials from a real public project. One governed graph reads an immutable lockfile URL, resolves pinned npm components, appends the result to `data.source`, reads it back, and emits typed outputs only after storage is verified.\n\n## Inputs\n\n- `source_handle`: An immutable raw GitHub URL or public GitHub Contents API file URL containing a real `package-lock.json` or `npm-shrinkwrap.json`. The Contents API form must use a hexadecimal commit in its sole `ref` query parameter. Bundled `fixture://` handles are reserved for the harness.\n- `lockfile_type`: `package-lock` or `npm-shrinkwrap`.\n- `data_source_ref`: Optional logical data-source reference. It defaults to `local://sbom-maker/artifacts`.\n- `store_id`: Optional deterministic local fixture store ID.\n\n## Outputs\n\n- `source_read`: HTTP or fixture provenance with final URL, status, byte count, timestamp, and SHA-256 content digest.\n- `sbom`: CycloneDX 1.5 document for the named project and version.\n- `components`: Pinned name, version, license, and exact lockfile evidence location for each dependency.\n- `license_summary`: Component total and license counts derived from the lockfile.\n- `license_risks`: Strong or weak copyleft findings plus dependencies with missing license evidence.\n- `stored_artifact_ref`: Data-source, `software_boms` resource, project-version aggregate ID, idempotency key, and verified readback state.\n\n## Runtime Contract\n\nThe HTTPS reader only admits `raw.githubusercontent.com` and `api.github.com` file URLs pinned to a hexadecimal commit and caps decoded source bodies at 5 MB. GitHub Contents responses must identify a Base64-encoded file; the output records the repository file URL and blob SHA. Malformed files, unsupported lockfile types, unavailable sources, and unapproved hosts fail before the append step and emit no SBOM.\n\nSuccessful runs append a `sbom.generated` event to `software_boms`, keyed by `<project>@<version>`. The idempotency key binds the project-version key to the fetched lockfile digest. The graph then reads that stream and refuses to finalize unless the event is present.\n\nThe package carries the canonical runx `data.local` and `data.sqlite` adapters so registry installs can execute both deterministic harness storage and durable local SQLite storage without private tool catalogs.\n\n## Harness\n\n- `supported-source-stored` reads a bundled npm v3 lockfile, generates four typed SBOM outputs, appends the event, reads it back, and seals.\n- `malformed-source-refused` reads a malformed fixture and fails at `generate`; no append, readback, or SBOM emit occurs.\n\nRun locally with `runx harness ./skills/sbom-maker`. A production run should pass an immutable raw lockfile URL and retain the emitted receipt for `runx verify`.",
+      "profile_digest": "fa5c4ea3a0b9e9ac7d79985b57f8732e4ddfe852cd16bbb8af5f5b96ae3b0bd9",
+      "runner_names": [
+        "default",
+        "validate"
+      ],
+      "source_type": "agent",
+      "trust_tier": "community",
+      "required_scopes": [],
+      "tags": [],
+      "publisher": {
+        "kind": "user",
+        "id": "user_377c06ad046747b78e8715ad",
+        "handle": "tzwkb",
+        "display_name": "tzwkb"
+      },
+      "attestations": [
+        {
+          "kind": "publisher",
+          "id": "publisher:user_377c06ad046747b78e8715ad",
+          "status": "declared",
+          "summary": "tzwkb",
+          "issued_at": "2026-07-15T11:29:24.209Z",
+          "metadata": {
+            "publisher_display_name": "tzwkb",
+            "publisher_handle": "tzwkb",
+            "publisher_id": "user_377c06ad046747b78e8715ad",
+            "publisher_kind": "user",
+            "trust_tier": "community"
+          }
+        }
+      ],
+      "install_command": "runx add tzwkb/sbom-maker@1.0.0 --registry https://api.runx.ai",
+      "run_command": "runx skill tzwkb/sbom-maker@1.0.0 --registry https://api.runx.ai"
+    }
+  }
+}

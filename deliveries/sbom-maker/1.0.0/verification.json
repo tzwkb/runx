@@ -1,0 +1,25 @@
+{
+  "schema": "runx.verify_verdict.v1",
+  "receipt_id": "sha256:6ed361322d72fef67313f14cb4fefbca327a51f9ac3dc657a63559d633b8a778",
+  "valid": true,
+  "digest": {
+    "status": "valid",
+    "expected": "sha256:bba168d6aa4cf768b96eee7bbb1fcd80a5a1a8ce3b3ac90327319b90cb8abc5f",
+    "actual": "sha256:bba168d6aa4cf768b96eee7bbb1fcd80a5a1a8ce3b3ac90327319b90cb8abc5f"
+  },
+  "content_address": {
+    "status": "valid",
+    "expected": "sha256:6ed361322d72fef67313f14cb4fefbca327a51f9ac3dc657a63559d633b8a778",
+    "actual": "sha256:6ed361322d72fef67313f14cb4fefbca327a51f9ac3dc657a63559d633b8a778"
+  },
+  "signature": {
+    "mode": "production",
+    "status": "valid",
+    "kid": "tzwkb-sbom-maker-dogfood-v1"
+  },
+  "lineage": {
+    "status": "unverified",
+    "message": "single receipt verification cannot prove receipt-tree lineage"
+  },
+  "findings": []
+}

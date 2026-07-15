@@ -1,0 +1,255 @@
+{
+  "schema": "runx.sbom-maker.dogfood_capture.v1",
+  "status": "sealed",
+  "receipt_id": "sha256:6ed361322d72fef67313f14cb4fefbca327a51f9ac3dc657a63559d633b8a778",
+  "registry_provenance": {
+    "digest": "sha256:9b803f963123d5d9ebdaf7c6cfa976f8f6e6d06ca4344a60d4099b417faf49eb",
+    "profile_digest": "sha256:fa5c4ea3a0b9e9ac7d79985b57f8732e4ddfe852cd16bbb8af5f5b96ae3b0bd9",
+    "registry_key_id": "runx-registry-ed25519-v1",
+    "registry_source": "remote https://api.runx.ai",
+    "registry_source_fingerprint": "ba1ac16b631195fd",
+    "skill_id": "tzwkb/sbom-maker",
+    "trust_state": "trusted",
+    "trust_tier": "community",
+    "version": "1.0.0"
+  },
+  "closure": {
+    "closed_at": "2026-07-15T11:33:37.242Z",
+    "disposition": "closed",
+    "reason_code": "graph_closed",
+    "summary": "graph sbom-maker-fetch-build-store completed"
+  },
+  "payload": {
+    "source_read": {
+      "attempts": 1,
+      "blob_sha": "2ca80d8223b43e1cdd051b6165ab60b5e1eaad9a",
+      "bytes": 3777,
+      "content_digest": "sha256:49b4eb93a6e2a7fbc0d48fb832843895785d2c3da04988397375e1e3e28ec62b",
+      "fetched_at": "2026-07-15T11:33:38.318Z",
+      "final_url": "https://api.github.com/repos/microsoft/vscode-extension-samples/contents/lsp-sample/server/package-lock.json?ref=3d8442b16c7f353779e266f16295703b2b4a6dcc",
+      "redirects": [],
+      "repository_file_url": "https://github.com/microsoft/vscode-extension-samples/blob/3d8442b16c7f353779e266f16295703b2b4a6dcc/lsp-sample/server/package-lock.json",
+      "source_handle": "https://api.github.com/repos/microsoft/vscode-extension-samples/contents/lsp-sample/server/package-lock.json?ref=3d8442b16c7f353779e266f16295703b2b4a6dcc",
+      "source_kind": "github_contents",
+      "status": 200,
+      "transport_bytes": 6428
+    },
+    "sbom": {
+      "bomFormat": "CycloneDX",
+      "components": [
+        {
+          "evidence_location": "packages[\"node_modules/vscode-jsonrpc\"]",
+          "license": "UNKNOWN",
+          "name": "vscode-jsonrpc",
+          "properties": [
+            {
+              "name": "runx:evidence_location",
+              "value": "packages[\"node_modules/vscode-jsonrpc\"]"
+            }
+          ],
+          "type": "library",
+          "version": "8.2.0"
+        },
+        {
+          "evidence_location": "packages[\"node_modules/vscode-languageserver\"]",
+          "license": "UNKNOWN",
+          "name": "vscode-languageserver",
+          "properties": [
+            {
+              "name": "runx:evidence_location",
+              "value": "packages[\"node_modules/vscode-languageserver\"]"
+            }
+          ],
+          "type": "library",
+          "version": "9.0.1"
+        },
+        {
+          "evidence_location": "packages[\"node_modules/vscode-languageserver-protocol\"]",
+          "license": "UNKNOWN",
+          "name": "vscode-languageserver-protocol",
+          "properties": [
+            {
+              "name": "runx:evidence_location",
+              "value": "packages[\"node_modules/vscode-languageserver-protocol\"]"
+            }
+          ],
+          "type": "library",
+          "version": "3.17.5"
+        },
+        {
+          "evidence_location": "packages[\"node_modules/vscode-languageserver-textdocument\"]",
+          "license": "UNKNOWN",
+          "name": "vscode-languageserver-textdocument",
+          "properties": [
+            {
+              "name": "runx:evidence_location",
+              "value": "packages[\"node_modules/vscode-languageserver-textdocument\"]"
+            }
+          ],
+          "type": "library",
+          "version": "1.0.11"
+        },
+        {
+          "evidence_location": "packages[\"node_modules/vscode-languageserver-types\"]",
+          "license": "UNKNOWN",
+          "name": "vscode-languageserver-types",
+          "properties": [
+            {
+              "name": "runx:evidence_location",
+              "value": "packages[\"node_modules/vscode-languageserver-types\"]"
+            }
+          ],
+          "type": "library",
+          "version": "3.17.5"
+        }
+      ],
+      "metadata": {
+        "component": {
+          "name": "lsp-sample-server",
+          "type": "application",
+          "version": "1.0.0"
+        },
+        "properties": [
+          {
+            "name": "runx:source_handle",
+            "value": "https://api.github.com/repos/microsoft/vscode-extension-samples/contents/lsp-sample/server/package-lock.json?ref=3d8442b16c7f353779e266f16295703b2b4a6dcc"
+          },
+          {
+            "name": "runx:source_digest",
+            "value": "sha256:49b4eb93a6e2a7fbc0d48fb832843895785d2c3da04988397375e1e3e28ec62b"
+          },
+          {
+            "name": "runx:lockfile_type",
+            "value": "package-lock"
+          }
+        ]
+      },
+      "serialNumber": "urn:uuid:862fc1a3-9d49-5bb1-84f5-1a80c5e66dfd",
+      "specVersion": "1.5",
+      "version": 1
+    },
+    "components": [
+      {
+        "evidence_location": "packages[\"node_modules/vscode-jsonrpc\"]",
+        "license": "UNKNOWN",
+        "name": "vscode-jsonrpc",
+        "version": "8.2.0"
+      },
+      {
+        "evidence_location": "packages[\"node_modules/vscode-languageserver\"]",
+        "license": "UNKNOWN",
+        "name": "vscode-languageserver",
+        "version": "9.0.1"
+      },
+      {
+        "evidence_location": "packages[\"node_modules/vscode-languageserver-protocol\"]",
+        "license": "UNKNOWN",
+        "name": "vscode-languageserver-protocol",
+        "version": "3.17.5"
+      },
+      {
+        "evidence_location": "packages[\"node_modules/vscode-languageserver-textdocument\"]",
+        "license": "UNKNOWN",
+        "name": "vscode-languageserver-textdocument",
+        "version": "1.0.11"
+      },
+      {
+        "evidence_location": "packages[\"node_modules/vscode-languageserver-types\"]",
+        "license": "UNKNOWN",
+        "name": "vscode-languageserver-types",
+        "version": "3.17.5"
+      }
+    ],
+    "license_summary": {
+      "license_counts": {
+        "UNKNOWN": 5
+      },
+      "total_components": 5
+    },
+    "license_risks": [
+      {
+        "component": "vscode-jsonrpc",
+        "evidence_location": "packages[\"node_modules/vscode-jsonrpc\"]",
+        "license": "UNKNOWN",
+        "reason": "lockfile contains no license evidence",
+        "risk": "review",
+        "version": "8.2.0"
+      },
+      {
+        "component": "vscode-languageserver",
+        "evidence_location": "packages[\"node_modules/vscode-languageserver\"]",
+        "license": "UNKNOWN",
+        "reason": "lockfile contains no license evidence",
+        "risk": "review",
+        "version": "9.0.1"
+      },
+      {
+        "component": "vscode-languageserver-protocol",
+        "evidence_location": "packages[\"node_modules/vscode-languageserver-protocol\"]",
+        "license": "UNKNOWN",
+        "reason": "lockfile contains no license evidence",
+        "risk": "review",
+        "version": "3.17.5"
+      },
+      {
+        "component": "vscode-languageserver-textdocument",
+        "evidence_location": "packages[\"node_modules/vscode-languageserver-textdocument\"]",
+        "license": "UNKNOWN",
+        "reason": "lockfile contains no license evidence",
+        "risk": "review",
+        "version": "1.0.11"
+      },
+      {
+        "component": "vscode-languageserver-types",
+        "evidence_location": "packages[\"node_modules/vscode-languageserver-types\"]",
+        "license": "UNKNOWN",
+        "reason": "lockfile contains no license evidence",
+        "risk": "review",
+        "version": "3.17.5"
+      }
+    ],
+    "stored_artifact_ref": {
+      "adapter": "data.sqlite",
+      "aggregate_id": "lsp-sample-server@1.0.0",
+      "append_result_digest": "fnv1a32:86529ca8",
+      "append_status": "committed",
+      "data_source_ref": "local://sbom-maker/dogfood-tzwkb-1.0.0-14250a1c-prod",
+      "event_ref": "software_boms:lsp-sample-server@1.0.0:1",
+      "event_version": 1,
+      "expected_version": 0,
+      "idempotency_key": "sbom:lsp-sample-server@1.0.0:sha256:49b4eb93a6e2a7fbc0d48fb832843895785d2c3da04988397375e1e3e28ec62b",
+      "provider": "sqlite-event-store",
+      "read_operation": "read_events",
+      "readback_result_digest": "fnv1a32:d4486a4a",
+      "readback_verified": true,
+      "resource": "software_boms",
+      "storage_class": "sqlite"
+    }
+  },
+  "steps": [
+    {
+      "receipt_id": "sha256:6b3da6313385c983f7ce580a40bd62f29229a3e18999942efaad30427543c0e2",
+      "skill": "generate",
+      "status": "success",
+      "step_id": "generate"
+    },
+    {
+      "receipt_id": "sha256:cc97507188da83b97fcf557249b7eda3d8902b3057b68c7e653826f974d1d4f7",
+      "skill": "tool:data.source",
+      "status": "success",
+      "step_id": "append"
+    },
+    {
+      "receipt_id": "sha256:6f871cd7847c6e0e74ba9f3802c1d2beb22d3030208b7ed62b0419a5ca6651ab",
+      "skill": "tool:data.source",
+      "status": "success",
+      "step_id": "readback"
+    },
+    {
+      "receipt_id": "sha256:835ca57a6560de2a21a6854348bf94e63d563bd173113fea2a93459805cbcc87",
+      "skill": "finalize",
+      "status": "success",
+      "step_id": "finalize"
+    }
+  ]
+}
