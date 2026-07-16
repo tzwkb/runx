@@ -1,0 +1,51 @@
+{
+  "document": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Customer record",
+    "version": "1.2.0",
+    "type": "object",
+    "properties": {
+      "customer": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "count": {
+        "type": "number"
+      },
+      "id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "active",
+          "paused",
+          "retired"
+        ]
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 3
+      }
+    },
+    "required": [
+      "id",
+      "customer",
+      "count",
+      "status"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,270 @@
+skill: schema-guard
+version: "0.1.0"
+
+catalog:
+  kind: graph
+  audience: public
+  visibility: public
+  role: canonical
+
+harness:
+  cases:
+    - name: additive-compatible-recorded
+      inputs:
+        source_handle: fixture://current-additive.json?sha256=b3e2540af7f504491e0a798b4f6bab04b668fe9f4d2f63d53499a3e5242d60e9
+        proposed_schema:
+          $schema: https://json-schema.org/draft/2020-12/schema
+          title: Customer record
+          version: 1.3.0
+          type: object
+          properties:
+            customer:
+              type: object
+              properties:
+                email:
+                  type: string
+              required: [email]
+              additionalProperties: false
+            count:
+              type: number
+            id:
+              type: string
+              minLength: 1
+            nickname:
+              type: string
+              maxLength: 32
+            status:
+              type: string
+              enum: [active, paused, retired]
+            tags:
+              type: array
+              items:
+                type: string
+              maxItems: 3
+          required: [id, customer, count, status]
+          additionalProperties: false
+        sample_payloads:
+          - id: cust-1
+            customer:
+              email: owner@example.test
+            count: 3
+            status: active
+            tags: [priority]
+        compatibility_policy:
+          breaking_allowed: false
+          required_fields: [/id]
+          versioning_rule: semver_minor_for_additive
+        data_source_ref: local://schema-guard/additive-compatible-recorded
+        store_id: schema-guard-additive-compatible-recorded-v1
+      expect:
+        status: sealed
+        receipt:
+          schema: runx.receipt.v1
+        steps: [evaluate, append, readback, finalize]
+
+    - name: breaking-change-refused
+      inputs:
+        source_handle: fixture://current-breaking.json?sha256=b3e2540af7f504491e0a798b4f6bab04b668fe9f4d2f63d53499a3e5242d60e9
+        proposed_schema:
+          $schema: https://json-schema.org/draft/2020-12/schema
+          title: Customer record
+          version: 2.0.0
+          type: object
+          properties:
+            customer:
+              type: object
+              properties: {}
+              required: []
+              additionalProperties: false
+            count:
+              type: integer
+            id:
+              type: string
+              minLength: 1
+            status:
+              type: string
+              enum: [active, paused]
+            tags:
+              type: array
+              items:
+                type: string
+              maxItems: 3
+          required: [id, customer, count, status]
+          additionalProperties: false
+        sample_payloads:
+          - id: cust-1
+            customer:
+              email: owner@example.test
+            count: 3
+            status: active
+            tags: [priority]
+        compatibility_policy:
+          breaking_allowed: false
+          required_fields: [/id]
+          versioning_rule: semver_major_for_breaking
+        data_source_ref: local://schema-guard/breaking-change-refused
+        store_id: schema-guard-breaking-change-refused-v1
+      expect:
+        status: policy_denied
+        steps: [evaluate]
+
+    - name: unsupported-applicator-refused
+      inputs:
+        source_handle: fixture://current-additive.json?sha256=b3e2540af7f504491e0a798b4f6bab04b668fe9f4d2f63d53499a3e5242d60e9
+        proposed_schema:
+          $schema: https://json-schema.org/draft/2020-12/schema
+          title: Customer record
+          version: 1.3.0
+          type: object
+          properties:
+            customer:
+              type: object
+              properties:
+                email:
+                  type: string
+              required: [email]
+              additionalProperties: false
+            count:
+              type: number
+            id:
+              type: string
+              minLength: 1
+            nickname:
+              type: string
+              maxLength: 32
+            status:
+              oneOf:
+                - const: active
+                - const: paused
+            tags:
+              type: array
+              items:
+                type: string
+              maxItems: 3
+          required: [id, customer, count, status]
+          additionalProperties: false
+        sample_payloads:
+          - id: cust-1
+            customer:
+              email: owner@example.test
+            count: 3
+            status: active
+            tags: [priority]
+        compatibility_policy:
+          breaking_allowed: false
+          required_fields: [/id]
+          versioning_rule: semver_minor_for_additive
+        data_source_ref: local://schema-guard/unsupported-applicator-refused
+        store_id: schema-guard-unsupported-applicator-refused-v1
+      expect:
+        status: policy_denied
+        steps: [evaluate]
+
+runners:
+  evaluate-and-record:
+    default: true
+    type: graph
+    inputs:
+      source_handle:
+        type: string
+        required: true
+        description: Immutable HTTPS commit URL or digest-pinned registry fixture containing the current schema.
+      proposed_schema:
+        type: json
+        required: true
+        description: Proposed JSON Schema document to evaluate and record when compatible.
+      sample_payloads:
+        type: json
+        required: true
+        description: Non-empty JSON payload array used to validate the compatibility verdict.
+      compatibility_policy:
+        type: json
+        required: true
+        description: Breaking-change and SemVer policy applied to the schema transition.
+      data_source_ref:
+        type: string
+        required: true
+        description: Stable logical reference bound by the operator to the schema-version registry adapter.
+      store_id:
+        type: string
+        required: false
+        description: Deterministic bundled local-store identifier for harness fixtures; omit for durable provider bindings.
+    outputs:
+      source_read: object
+      compatibility: object
+      validation_results: array
+      migration_notes: array
+      publish_result: object
+    graph:
+      name: schema-guard-evaluate-and-record
+      steps:
+        - id: evaluate
+          label: evaluate immutable schema source
+          inputs:
+            source_handle: "$input.source_handle"
+            proposed_schema: "$input.proposed_schema"
+            sample_payloads: "$input.sample_payloads"
+            compatibility_policy: "$input.compatibility_policy"
+          run:
+            type: cli-tool
+            command: sh
+            args: [-c, node ./run.mjs || true]
+            timeout_seconds: 60
+            outputs:
+              evaluation_result:
+                type: object
+                required: false
+            sandbox:
+              profile: network
+              cwd_policy: skill-directory
+              network: true
+              writable_paths: []
+              require_enforcement: false
+          scopes: [net:allowlist]
+        - id: append
+          label: append compatible schema version
+          tool: data.source
+          scopes: [runx:data:append]
+          inputs:
+            operation: append_event
+            data_source_ref: "$input.data_source_ref"
+            store_id: "$input.store_id"
+            resource: schema_versions
+            aggregate_id: schema-guard
+            expected_version: 0
+          context:
+            idempotency_key: evaluate.evaluation_result.storage_event.idempotency_key
+            event: evaluate.evaluation_result.storage_event
+        - id: readback
+          label: read appended schema version
+          tool: data.source
+          scopes: [runx:data:read]
+          inputs:
+            operation: read_events
+            data_source_ref: "$input.data_source_ref"
+            store_id: "$input.store_id"
+            resource: schema_versions
+            aggregate_id: schema-guard
+            limit: 10
+        - id: finalize
+          label: verify retained schema version
+          context:
+            generated: evaluate.evaluation_result
+            append_result: append.data_operation_result.data
+            readback_result: readback.data_operation_result.data
+          run:
+            type: cli-tool
+            command: node
+            args: [./finalize.mjs]
+            timeout_seconds: 60
+            sandbox:
+              profile: restricted
+              cwd_policy: skill-directory
+              network: false
+              writable_paths: []
+              require_enforcement: false
+      policy:
+        guards:
+          - step: append
+            field: evaluate.evaluation_result.compatibility.compatible
+            equals: true
