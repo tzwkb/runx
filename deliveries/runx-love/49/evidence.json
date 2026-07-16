@@ -1,0 +1,45 @@
+{
+  "summary": "Public support action for Runx: PR #341 contributes a Sourcey-generated, searchable catalog for 24 governed Runx skills, with immutable source links, navigation, search, and reproducible verification. The PR is open and has not been represented as merged.",
+  "observations": [
+    {
+      "type": "claim_type",
+      "value": "runx_support_action",
+      "detail": "Original public documentation contribution submitted directly to the Runx repository."
+    },
+    {
+      "type": "public_url",
+      "value": "https://github.com/runxhq/runx/pull/341",
+      "detail": "Public GitHub pull request visible without authentication."
+    },
+    {
+      "type": "runx_link_found",
+      "value": "https://github.com/runxhq/runx",
+      "detail": "The contribution lives in and directly links the canonical Runx repository."
+    },
+    {
+      "type": "summary",
+      "value": "Adds a Sourcey 3.6.5 static catalog for 24 governed Runx skills with generated search, navigation, source links, and gap reporting.",
+      "detail": "The PR contains 93 files under docs/sourcey-catalog and does not modify runtime code."
+    },
+    {
+      "type": "audience",
+      "value": "Runx maintainers, skill authors, and users evaluating governed skills",
+      "detail": "The catalog is designed for discovery, provenance inspection, and maintainer review."
+    },
+    {
+      "type": "venue_allowed",
+      "value": true,
+      "detail": "A scoped documentation pull request is an allowed contribution mechanism in the target project's own GitHub repository."
+    },
+    {
+      "type": "current_state",
+      "value": "open",
+      "detail": "PR #341 is open, not merged, and no merge or upstream adoption is claimed."
+    },
+    {
+      "type": "verification",
+      "value": "6/6 build tests, 25/25 extraction tests, and 6/6 verifier tests passed before submission",
+      "detail": "The verifier also checked all 24 Markdown pages, HTML pages, navigation entries, search entries, and immutable source links."
+    }
+  ]
+}
